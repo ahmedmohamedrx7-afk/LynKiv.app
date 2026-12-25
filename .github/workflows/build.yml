@@ -20,7 +20,7 @@ jobs:
           echo "KEYSTORE_FILE=$RUNNER_TEMP/lynkiv.p12" >> "$GITHUB_ENV"
       - run: gradle assembleDebug
       - name: Publish APK
-        if: env.KEYSTORE_B64 != '' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
